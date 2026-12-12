@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package fipu.webshop;
+
+service Placanje {
+  rpc KreirajPlacanje (ZahtjevZaPlacanje) returns (PotvrdaPlacanja);
+}
+
+message ZahtjevZaPlacanje {
+  int64 narudzba_id = 1;
+  int64 iznos_eur = 2;
+}
+
+message PotvrdaPlacanja {
+  int64 placanje_id = 1;
+  int64 iznos_eur = 2;
+  string status = 3;
+}
